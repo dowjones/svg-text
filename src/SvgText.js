@@ -200,7 +200,7 @@ function writeStyleAsCss(options) {
 
 function sizeBounds(text, options) {
   const p = options.padding;
-  const textRect = text.getBoundingClientRect();
+  const textRect = text.getBBox();
   const bounds = {
     x: options.x,
     y: options.y,
@@ -266,7 +266,7 @@ function verticalAlignText(text, options, attrs) {
 
 function textHeight(text, options, attrs) {
   return Math.max(attrs.fontSize, isPosNum(options.textPos.height) ?
-    options.textPos.height : text.getBoundingClientRect().height);
+    options.textPos.height : text.getBBox().height);
 }
 
 function getSelectorNamespace(svg) {
